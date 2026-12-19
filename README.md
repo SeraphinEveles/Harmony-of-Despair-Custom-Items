@@ -1,8 +1,7 @@
 # Harmony of Despair custom weapons
 
 Custom weapons for **Castlevania: Harmony of Despair** (PS3, played in RPCS3): 33 new weapons for Charlotte, Jonathan, Julius,
-Richter, Simon and Yoko. They are the weapons used by the "Custom Weapons" option of the Harmony of Despair Archipelago
-world, and they also work on their own.
+Richter, Simon and Yoko. They are made for the "Custom Weapons" option of the Harmony of Despair Archipelago world.
 
 - Elemental whips for Jonathan, Julius and Richter, with matching whips for Simon
 - Elemental tomes for Charlotte, including the Tome of Cerberus
@@ -13,7 +12,7 @@ world, and they also work on their own.
 
 Everything here is a **patch**: a small file that only describes the difference between the original game file and the
 modified one. Your own PC applies the patches to your own copy of the game. The patches only work on the original,
-unmodified game files, so you need the game, the Fuma DLC running in RPCS3. This project is a fan mod and is not
+unmodified game files, so you need the game in RPCS3 with the Fuma DLC installed. This project is a fan mod and is not
 made by, affiliated with or endorsed by Konami.
 
 ## What you need
@@ -43,14 +42,6 @@ that were added.
 Open `flips.exe`, choose *Apply Patch*, pick a `.bps` file from `patches/`, then the original game file it belongs to (same path
 under `USRDIR`; for the weapon graphics, the matching file is named on that file's line in `install.bat`), and save the result
 in its place.
-
-## Getting a weapon without Archipelago
-
-The weapons are not in the base game's shops or chests, so add one to your inventory with the `rpcs3_pine.py` tool, for example:
-
-```
-python rpcs3_pine.py giveset weapon 147
-```
 
 ## The weapons
 
