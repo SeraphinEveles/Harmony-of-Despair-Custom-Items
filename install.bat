@@ -1,11 +1,17 @@
 @echo off
 setlocal EnableExtensions
 rem HoD custom weapons: applies the patches in this folder to your own game files. Nothing from the game is in this download.
-rem Usage: install.bat            (RPCS3 in D:\RPCS3)
+rem Usage: install.bat            (asks for your RPCS3 folder)
 rem        install.bat "E:\Games\RPCS3"
 title HoD custom weapons - install
 set "RPCS3=%~1"
-if "%RPCS3%"=="" set "RPCS3=D:\RPCS3"
+if defined RPCS3 goto gotpath
+echo Enter the folder where RPCS3 is installed (the one that contains dev_hdd0), for example  E:\Games\RPCS3
+set /p "RPCS3=RPCS3 folder: "
+:gotpath
+if not defined RPCS3 goto nopath
+set "RPCS3=%RPCS3:"=%"
+if "%RPCS3:~-1%"=="\" set "RPCS3=%RPCS3:~0,-1%"
 set "USRDIR=%RPCS3%\dev_hdd0\game\NPUB30505\USRDIR"
 set "HERE=%~dp0"
 set "LOG=%HERE%patch_log.txt"
@@ -273,6 +279,10 @@ pause
 exit /b 1
 :nofuma
 echo The Fuma DLC folder was not found under %USRDIR%
-echo If RPCS3 is somewhere else, run:  install.bat "path\to\RPCS3"
+echo Check that you entered the folder that contains dev_hdd0, and that the Fuma DLC is installed.
+pause
+exit /b 1
+:nopath
+echo No folder entered.
 pause
 exit /b 1
