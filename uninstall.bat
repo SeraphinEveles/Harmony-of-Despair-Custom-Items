@@ -3,7 +3,13 @@ setlocal EnableExtensions
 rem HoD custom weapons: puts your original files back.
 title HoD custom weapons - uninstall
 set "RPCS3=%~1"
-if "%RPCS3%"=="" set "RPCS3=D:\RPCS3"
+if defined RPCS3 goto gotpath
+echo Enter the folder where RPCS3 is installed (the one that contains dev_hdd0), for example  E:\Games\RPCS3
+set /p "RPCS3=RPCS3 folder: "
+:gotpath
+if not defined RPCS3 goto nopath
+set "RPCS3=%RPCS3:"=%"
+if "%RPCS3:~-1%"=="\" set "RPCS3=%RPCS3:~0,-1%"
 set "USRDIR=%RPCS3%\dev_hdd0\game\NPUB30505\USRDIR"
 if not exist "%USRDIR%" goto nodir
 echo Restoring %USRDIR%
@@ -238,6 +244,10 @@ set /a BACK+=1
 exit /b 0
 
 :nodir
-echo %USRDIR% not found. If RPCS3 is somewhere else, run:  uninstall.bat "path\to\RPCS3"
+echo %USRDIR% not found. Check that you entered the folder that contains dev_hdd0.
+pause
+exit /b 1
+:nopath
+echo No folder entered.
 pause
 exit /b 1
