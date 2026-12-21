@@ -7,6 +7,7 @@ Richter, Simon and Yoko. They are made for the "Custom Weapons" option of the Ha
 - Elemental tomes for Charlotte, including the Tome of Cerberus
 - Elemental staves for Yoko
 - All of them are two-handed, so they work in the weapon menu without extra copies of the Vampire Killer
+- The Archipelago logo for chest popups (the icon sheets)
 
 ## This repository contains no game files
 
@@ -26,7 +27,7 @@ made by, affiliated with or endorsed by Konami.
 
 1. Close RPCS3.
 2. Put `flips.exe` in the same folder as `install.bat`.
-3. Run `install.bat`. It assumes RPCS3 is in `D:\RPCS3`. For another location, give the path:
+3. Run `install.bat`. It asks for your RPCS3 folder (the one that contains `dev_hdd0`). You can also give the folder up front:
    `install.bat "E:\Games\RPCS3"`.
 
 Every file it replaces is first kept next to it as `<name>.hodcw.bak`. If something fails, `patch_log.txt` says which file. A file
@@ -34,7 +35,7 @@ is refused if it is not the original game file, for example if something else al
 
 ## Uninstall
 
-Run `uninstall.bat` (or `uninstall.bat "E:\Games\RPCS3"`). It puts the `.hodcw.bak` files back and removes the weapon graphics
+Run `uninstall.bat`; it asks for the same folder (or give it up front: `uninstall.bat "E:\Games\RPCS3"`). It puts the `.hodcw.bak` files back and removes the weapon graphics
 that were added.
 
 ## By hand
@@ -84,6 +85,13 @@ in its place.
 Whips and staves deal strike plus their element, tomes only their element (the Razor Whip adds slash, the Tome of the Reaper is
 slash only). Characters who cannot normally swap weapons can show display issues with their second hand.
 
+## Only the Archipelago logo
+
+The `ap-logo-only` folder holds just the three icon-sheet patches (armor, item and sub-weapon) with their own `install.bat` and
+`uninstall.bat`, for anyone who wants the logo on chest popups without the weapons or the Fuma DLC. It is used the same way as the
+main installer: put `flips.exe` next to its `install.bat`, close RPCS3 and run it. The main installer already includes these
+patches, so do not run both.
+
 ## What the patches change
 
 | Game file (under `RPCS3/dev_hdd0/game/NPUB30505/USRDIR/`) | Change |
@@ -92,6 +100,7 @@ slash only). Characters who cannot normally swap weapons can show display issues
 | `dlc/dlc16_player_fuma/data/text/textres16_*.txrc` | Names and descriptions, all six languages |
 | `dlc/dlc16_player_fuma/data/opd/weapon/wp/` | 194 new weapon graphics, each patched from a base-game weapon file |
 | `data/gimmick/icon/icon00_weapon.dds` | The weapon icons (the sheet also holds the Archipelago logo cell) |
+| `data/gimmick/icon/icon00_armor.dds`, `icon00_item.dds`, `icon00_sub.dds` | The Archipelago logo cell only, shown on chest popups by the Archipelago world |
 | `data/player/player_default.def` and the Julius, Richter, Yoko and Simon `.def` files | One byte each: unlocks the weapon slot |
 
 Nothing else is touched.
@@ -105,3 +114,10 @@ owner. The patches have not all been tested on every setup, so please report pro
 ## Credits
 
 Patching uses [Floating IPS](https://github.com/Alcaro/Flips) by Alcaro. The patches are in the BPS format.
+
+## License
+
+The patches, scripts and documentation in this repository are released under the [MIT License](LICENSE). The license covers
+only the work in this repository. It does not cover the game, its data or its assets, and none of those are included: Castlevania
+and Castlevania: Harmony of Despair belong to Konami. This is a fan project and is not made by, affiliated with or endorsed by
+Konami. Floating IPS is a separate program with its own license (GPL-3.0) and is not included.
